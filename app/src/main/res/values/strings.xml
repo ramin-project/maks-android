@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">مکث</string>
+    <string name="notif_channel">پایش مکث</string>
+    <string name="notif_title">مکث فعال است</string>
+    <string name="notif_text">قبل از باز شدن برنامه‌های انتخابی، چند لحظه مکث می‌کنی.</string>
+    <string name="nav_stats">آمار</string>
+    <string name="nav_apps">برنامه‌ها</string>
+    <string name="nav_settings">تنظیمات</string>
+</resources>

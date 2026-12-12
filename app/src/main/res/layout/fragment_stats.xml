@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:layoutDirection="rtl">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView style="@style/Maks.Title" android:text="مکث" />
+        <TextView style="@style/Maks.Muted" android:layout_marginTop="4dp" android:text="کمتر اسکرول کن، بیشتر زندگی کن." />
+
+        <LinearLayout
+            android:id="@+id/badge_ready"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_badge_green"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingTop="6dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="6dp"
+            android:visibility="gone">
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_check_circle"
+                app:tint="@color/maks_green" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:text="فعال و آماده"
+                android:textColor="@color/maks_green"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <com.google.android.material.card.MaterialCardView android:id="@+id/card_monitor" style="@style/Maks.Card" android:visibility="gone">
+            <LinearLayout style="@style/Maks.CardBody">
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/switch_monitor"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="مکث فعال است"
+                    android:textColor="@color/maks_text"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+                <TextView android:id="@+id/tv_monitor_hint" style="@style/Maks.Muted" android:layout_marginTop="4dp" android:text="با خاموش کردنش، «مکث» موقتاً هیچ برنامه‌ای رو کنترل نمی‌کنه." />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView android:id="@+id/card_setup" style="@style/Maks.Card">
+            <LinearLayout style="@style/Maks.CardBody">
+                <TextView style="@style/Maks.CardTitle" android:text="راه‌اندازی (فقط یک بار)" />
+
+                <LinearLayout android:id="@+id/step_usage" style="@style/Maks.Step">
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+                        <TextView style="@style/Maks.Body" android:text="۱. دسترسی آمار استفاده (لازم برای تشخیص برنامه‌ی باز و نمایش ساعات مصرف)" />
+                        <TextView style="@style/Maks.Muted" android:layout_marginTop="4dp" android:text="«مکث» رو از لیست انتخاب کن و اجازه دسترسی رو روشن کن." />
+                    </LinearLayout>
+                    <TextView android:id="@+id/tv_usage_status" style="@style/Maks.Status" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/restricted_hint"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp"
+                    android:visibility="gone">
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_app_info"
+                        style="@style/Widget.Material3.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minHeight="36dp"
+                        android:text="باز کردن اطلاعات برنامه (رفع قفل مجوز)"
+                        android:textColor="@color/maks_muted"
+                        android:textSize="13sp" />
+                    <TextView
+                        style="@style/Maks.Muted"
+                        android:layout_width="match_parent"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:text="اگر کلید مجوز قفل بود، در اطلاعات برنامه روی سه‌نقطه بالا (⋮) بزن و Allow restricted settings را فعال کن."
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <LinearLayout android:id="@+id/step_overlay" style="@style/Maks.Step">
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+                        <TextView style="@style/Maks.Body" android:text="۲. نمایش روی برنامه‌ها (لازم برای نشون دادن صفحه مکث)" />
+                        <TextView style="@style/Maks.Muted" android:layout_marginTop="4dp" android:text="«مکث» رو پیدا کن و «اجازه نمایش روی برنامه‌های دیگر» رو روشن کن." />
+                    </LinearLayout>
+                    <TextView android:id="@+id/tv_overlay_status" style="@style/Maks.Status" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView style="@style/Maks.Card">
+            <LinearLayout style="@style/Maks.CardBody">
+                <TextView style="@style/Maks.CardTitle" android:text="امروز" />
+                <TextView
+                    android:id="@+id/tv_total_today"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="—"
+                    android:textColor="@color/maks_amber"
+                    android:textSize="28sp"
+                    android:textStyle="bold" />
+                <TextView android:id="@+id/tv_total_caption" style="@style/Maks.Muted" android:text="زمان کل امروز در برنامه‌های انتخاب‌شده" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:orientation="horizontal">
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_step"
+                        android:orientation="vertical"
+                        android:padding="14dp">
+                        <TextView
+                            android:id="@+id/tv_resisted"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="۰"
+                            android:textColor="@color/maks_green"
+                            android:textSize="24sp"
+                            android:textStyle="bold" />
+                        <TextView style="@style/Maks.Muted" android:text="مقاومت موفق امروز" />
+                    </LinearLayout>
+                    <Space android:layout_width="10dp" android:layout_height="1dp" />
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_step"
+                        android:orientation="vertical"
+                        android:padding="14dp">
+                        <TextView
+                            android:id="@+id/tv_entered"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="۰"
+                            android:textColor="@color/maks_text"
+                            android:textSize="24sp"
+                            android:textStyle="bold" />
+                        <TextView style="@style/Maks.Muted" android:text="دفعات ورود" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView style="@style/Maks.Card">
+            <LinearLayout style="@style/Maks.CardBody">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+                    <TextView
+                        style="@style/Maks.CardTitle"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:text="مصرف هر برنامه" />
+                    <com.google.android.material.button.MaterialButtonToggleGroup
+                        android:id="@+id/toggle_range"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:checkedButton="@+id/btn_today"
+                        app:selectionRequired="true"
+                        app:singleSelection="true">
+                        <Button
+                            android:id="@+id/btn_today"
+                            style="?attr/materialButtonOutlinedStyle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="امروز" />
+                        <Button
+                            android:id="@+id/btn_week"
+                            style="?attr/materialButtonOutlinedStyle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="۷ روز" />
+                    </com.google.android.material.button.MaterialButtonToggleGroup>
+                </LinearLayout>
+                <TextView android:id="@+id/tv_usage_hint" style="@style/Maks.Muted" android:layout_marginTop="10dp" android:visibility="gone" />
+                <LinearLayout
+                    android:id="@+id/usage_list"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:orientation="vertical" />
+                <TextView android:id="@+id/tv_week_avg" style="@style/Maks.Muted" android:layout_marginTop="12dp" android:visibility="gone" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

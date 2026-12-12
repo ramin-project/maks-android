@@ -1,0 +1,16 @@
+<resources>
+    <color name="maks_bg">#0F1117</color>
+    <color name="maks_surface">#181C26</color>
+    <color name="maks_surface_alt">#202534</color>
+    <color name="maks_amber">#F59E0B</color>
+    <color name="maks_amber_dark">#3A2A0A</color>
+    <color name="maks_on_amber">#1A1203</color>
+    <color name="maks_text">#F3F4F6</color>
+    <color name="maks_muted">#9CA3AF</color>
+    <color name="maks_track">#262B37</color>
+    <color name="maks_green">#22C55E</color>
+    <color name="maks_green_bg">#12301F</color>
+    <color name="maks_red">#F87171</color>
+    <color name="maks_outline">#2D3343</color>
+    <color name="ic_launcher_background">#0F1117</color>
+</resources>

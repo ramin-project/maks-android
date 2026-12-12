@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layoutDirection="rtl">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView style="@style/Maks.Title" android:text="تنظیمات" />
+
+        <com.google.android.material.card.MaterialCardView style="@style/Maks.Card">
+            <LinearLayout style="@style/Maks.CardBody">
+                <TextView style="@style/Maks.CardTitle" android:text="مدت مکث (ثانیه)" />
+                <TextView style="@style/Maks.Muted" android:layout_marginTop="4dp" android:text="قبل از باز شدن هر برنامه چند ثانیه صبر کنی؟" />
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/chips_pause"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    app:selectionRequired="true"
+                    app:singleSelection="true" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView style="@style/Maks.Card">
+            <LinearLayout style="@style/Maks.CardBody">
+                <TextView style="@style/Maks.CardTitle" android:text="مدت مجاز هر بار ورود" />
+                <TextView style="@style/Maks.Muted" android:layout_marginTop="4dp" android:text="بعد از این مدت، صفحه مکث با یه یادآوری دوباره نشون داده می‌شه." />
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/chips_session"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    app:selectionRequired="true"
+                    app:singleSelection="true" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView style="@style/Maks.Card">
+            <LinearLayout style="@style/Maks.CardBody">
+                <TextView style="@style/Maks.CardTitle" android:text="پیام‌های انگیزشی دلخواه" />
+                <TextView style="@style/Maks.Muted" android:layout_marginTop="4dp" android:text="پیام‌های خودت هم بین پیام‌های صفحه مکث نمایش داده می‌شن." />
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/til_message"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:hint="پیام جدید…"
+                    app:counterEnabled="true"
+                    app:counterMaxLength="200">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/et_message"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textMultiLine|textCapSentences"
+                        android:maxLength="200" />
+                </com.google.android.material.textfield.TextInputLayout>
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_add_message"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="افزودن پیام" />
+                <TextView android:id="@+id/tv_no_custom" style="@style/Maks.Muted" android:layout_marginTop="8dp" android:text="هنوز پیامی اضافه نکردی." />
+                <LinearLayout
+                    android:id="@+id/custom_list"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView style="@style/Maks.Card">
+            <LinearLayout style="@style/Maks.CardBody">
+                <TextView style="@style/Maks.CardTitle" android:text="آمار" />
+                <TextView style="@style/Maks.Muted" android:layout_marginTop="4dp" android:text="شمارنده‌های «مقاومت موفق» و «دفعات ورود» صفر می‌شن (زمان مصرف از آمار خود اندروید خونده می‌شه)." />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_reset"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="پاک کردن آمار مقاومت"
+                    android:textColor="@color/maks_red"
+                    app:strokeColor="@color/maks_red" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:id="@+id/tv_version"
+            style="@style/Maks.Muted"
+            android:layout_width="match_parent"
+            android:layout_marginTop="20dp"
+            android:gravity="center" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
